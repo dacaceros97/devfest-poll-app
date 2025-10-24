@@ -1,0 +1,31 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "devfest-poll-app",
+          "appId": "1:770860754945:android:1f8f9bf56600a6cfe4b800",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "devfest-poll-app",
+          "configurations": {
+            "android": "1:770860754945:android:1f8f9bf56600a6cfe4b800",
+            "ios": "1:770860754945:ios:3c65168aa2f1fa3fe4b800",
+            "web": "1:770860754945:web:9c27e2551b3aba28e4b800"
+          }
+        }
+      }
+    }
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

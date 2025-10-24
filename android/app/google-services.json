@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "770860754945",
+    "project_id": "devfest-poll-app",
+    "storage_bucket": "devfest-poll-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:770860754945:android:1f8f9bf56600a6cfe4b800",
+        "android_client_info": {
+          "package_name": "com.example.devfest_poll_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBZU2EpPZd_CqmK-BRHnPFUPdoDZl2TO4s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
