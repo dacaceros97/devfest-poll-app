@@ -1,22 +1,18 @@
 import 'package:devfest_poll_app/service/firestore_service.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart'; // Importar Provider
+import 'package:provider/provider.dart';
 
 class VotingView extends StatelessWidget {
-  // Ya no necesitamos la instancia local
-  // final FirestoreService _firestoreService = FirestoreService();
-
-  const VotingView({super.key}); // Añadido const
+  const VotingView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Obtenemos el servicio desde el Provider
-    // 'listen: false' es porque solo queremos llamar a la función,
-    // no necesitamos "escuchar" cambios aquí.
     final firestoreService = context.read<FirestoreService>();
 
+    final alias = ModalRoute.of(context)!.settings.arguments as String?;
+
     return Scaffold(
-      appBar: AppBar(title: const Text("¡Vota ahora!")), // Añadido const
+      appBar: AppBar(title: Text("Votando como: ${alias ?? 'Invitado'}")),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -26,28 +22,26 @@ class VotingView extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineMedium,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 40), // Añadido const
-            // Botones de votación
+            const SizedBox(height: 40),
             VoteButton(
               label: "Java / Spring",
               optionId: "java",
-              // Usamos la instancia del provider
-              onPressed: () => firestoreService.vote("java"),
+              onPressed: () => firestoreService.vote("java", alias),
             ),
             VoteButton(
               label: "Node.js / Express",
               optionId: "node",
-              onPressed: () => firestoreService.vote("node"),
+              onPressed: () => firestoreService.vote("node", alias),
             ),
             VoteButton(
               label: "Python / Django",
               optionId: "python",
-              onPressed: () => firestoreService.vote("python"),
+              onPressed: () => firestoreService.vote("python", alias),
             ),
             VoteButton(
               label: "Otro",
               optionId: "other",
-              onPressed: () => firestoreService.vote("other"),
+              onPressed: () => firestoreService.vote("other", alias),
             ),
           ],
         ),
@@ -56,7 +50,6 @@ class VotingView extends StatelessWidget {
   }
 }
 
-// Widget de botón reutilizable (sin cambios, solo 'const')
 class VoteButton extends StatelessWidget {
   final String label;
   final String optionId;
@@ -75,7 +68,7 @@ class VoteButton extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 24.0),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size(double.infinity, 50), // Botón ancho
+          minimumSize: const Size(double.infinity, 50),
         ),
         onPressed: onPressed,
         child: Text(label),
